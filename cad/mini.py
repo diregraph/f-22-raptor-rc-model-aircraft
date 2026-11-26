@@ -18,6 +18,7 @@ def scaled(wp): return cq.Workplane("XY").newObject([wp.val().scale(S)])
 def to_aircraft(shape):     # build.py models in CadQuery axes (x, -z, y); the site uses aircraft axes (x, y, z)
     return shape.rotate((0, 0, 0), (1, 0, 0), -90)
 parts = {"body": B.body_master(), "nose": B.nose_loft(), "canopy": B.canopy_solid()}
+GHOST = ("body", "nose")      # drawn as a ghost only; the printed skin is skin_*
 for sd, nm in ((1, "R"), (-1, "L")):
     parts["wingIn" + nm] = B.wing_panel(B.WING["root_z"] - B.WING["bury"], B.WING["mid_z"], sd)
     parts["wingOut" + nm] = B.wing_panel(B.WING["mid_z"], B.WING["tip_z"], sd)
@@ -28,6 +29,21 @@ for k, p in parts.items():
     cq.exporters.export(sp, os.path.join(out, k + ".stl"), tolerance=0.05, angularTolerance=0.3)
     info[k] = dict(area_cm2=round(sp.val().Area() / 100, 1), bbox=[round(v, 1) for v in (bb.xmin, bb.xmax, bb.ymin, bb.ymax, bb.zmin, bb.zmax)])
     print(k, info[k])
+# ---- skin: hollow the body and nose to a 0.9 mm wall (at 60%), cut the lift-fan hole and lift off the battery hatch
+T = 0.9 / S
+inner = B.loft([B.secwire(x, w - T, tw - T, bw - T, yt - T, yb + T, yc, n) for (x, w, tw, bw, yt, yb, yc, n) in B.MID], ruled=False)
+hump = [(298.0, 80.0, 50.0, 45.0), (250.0, 89.0, 60.0, 48.0), (170.0, 89.0, 60.0, 49.0), (110.0, 72.0, 48.0, 50.0), (-10.0, 60.0, 42.0, 50.0), (-139.0, 54.0, 38.0, 48.0)]
+inner = inner.union(B.loft([B.secwire(x, w - T, tw - T, w - T, top - T, 10.0, 20.0, 2.3) for x, w, tw, top in hump], ruled=False))
+inner = inner.union(B.cyl("x", B.NAC_R - T, B.X_NOTCH + 1, B.PLENUM[0], B.Y_AX, 0))
+skin = parts["body"].cut(inner).cut(B.cyl("y", B.LIFT_HOLE_R, -80, 80, B.FAN_X, 0))
+hatch_box = B.box(B.HATCH["x0"], B.HATCH["x1"], 10.0, 90.0, -B.HATCH["z"], B.HATCH["z"])
+hatch = skin.intersect(hatch_box); skin = skin.cut(hatch_box)
+nose_in = B.loft([B.secwire(x, w - T, tw - T, bw - T, yt - T, yb + T, yc, n) for (x, w, tw, bw, yt, yb, yc, n) in B.NOSE[:-2]])
+nose_skin = parts["nose"].cut(nose_in)
+skins = {"skin_body": skin, "skin_hatch": hatch, "skin_nose": nose_skin}
+for k, p in skins.items():
+    sp = to_aircraft(scaled(p)); cq.exporters.export(sp, os.path.join(out, k + ".stl"), tolerance=0.05, angularTolerance=0.3)
+    a = sp.val().Area() / 2; info[k] = dict(area_cm2=round(a / 100, 1), mass_g=round(a * 0.55 * 0.62e-3, 1), solids=sp.solids().size()); print(k, info[k])
 # real-size bought parts at their scaled positions (centre x, y, z; size l, h, w), mm
 P = json.load(open(os.path.join(here, "..", "analysis", "parts.json")))
 pos = {p["id"]: [c * S for c in p["cg"]] for p in P["parts"]}

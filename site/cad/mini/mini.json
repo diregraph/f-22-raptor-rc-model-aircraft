@@ -122,6 +122,21 @@
     -97.6,
     -54.0
    ]
+  },
+  "skin_body": {
+   "area_cm2": 1271.2,
+   "mass_g": 43.3,
+   "solids": 1
+  },
+  "skin_hatch": {
+   "area_cm2": 101.7,
+   "mass_g": 3.5,
+   "solids": 1
+  },
+  "skin_nose": {
+   "area_cm2": 274.2,
+   "mass_g": 9.4,
+   "solids": 1
   }
  },
  "bought": {

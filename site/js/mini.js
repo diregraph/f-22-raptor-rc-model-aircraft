@@ -4,6 +4,7 @@ import { OrbitControls } from '../vendor/OrbitControls.js';
 import { RoomEnvironment } from '../vendor/RoomEnvironment.js';
 import { STLLoader } from '../vendor/STLLoader.js';
 const M = await (await fetch('cad/mini/mini.json')).json();
+let MS = null; try { MS = await (await fetch('analysis/mini_score.json')).json(); } catch { }
 const SC = await (await fetch('analysis/scale.json')).json(), row = SC.rows.find(r => Math.abs(r.scale - M.scale) < 1e-6);
 const $ = (id) => document.getElementById(id);
 $('tiles').innerHTML = [['Weight (scale study)', `${row.mass} g`, 'target 600–800 g'], ['Span', `${row.span_mm} mm`, `length ${row.length_mm} mm`], ['Stall', `${row.stall} m/s`, 'limit 12 m/s'],
@@ -16,8 +17,8 @@ const controls = new OrbitControls(camera, renderer.domElement); controls.target
 const mat = (c, op) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.5, metalness: 0.1, transparent: op != null, opacity: op ?? 1, depthWrite: op == null, side: op != null ? THREE.DoubleSide : THREE.FrontSide });
 const groups = {}, grp = (k) => (groups[k] ||= (scene.add(new THREE.Group()), scene.children.at(-1)));
 const L = new STLLoader();
-for (const k of Object.keys(M.parts)) { const r = await fetch(`cad/mini/${k}.stl`); if (!r.ok) continue; const g = L.parse(await r.arrayBuffer());
-  const wing = /^(wing|stab|fin)/.test(k); grp(wing ? 'wings' : 'skin').add(new THREE.Mesh(g, wing ? mat(0x6f8fb4) : mat(0x5b7da8, k === 'canopy' ? 0.25 : 0.15))); }
+for (const k of Object.keys(M.parts)) { if (k === 'body' || k === 'nose') continue; const r = await fetch(`cad/mini/${k}.stl`); if (!r.ok) continue; const g = L.parse(await r.arrayBuffer());
+  const wing = /^(wing|stab|fin)/.test(k); grp(wing ? 'wings' : 'skin').add(new THREE.Mesh(g, wing ? mat(0x6f8fb4) : mat(k === 'skin_hatch' ? 0x7a9cc6 : 0x5b7da8, k === 'canopy' ? 0.25 : 0.3))); }
 const V = (p) => new THREE.Vector3(...p);
 function rod(p, q, r, m, g) { const a = V(p), b = V(q), mesh = new THREE.Mesh(new THREE.CylinderGeometry(r, r, a.distanceTo(b), 16), m);
   mesh.position.copy(a).add(b).multiplyScalar(0.5); mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize()); g.add(mesh); }
@@ -41,4 +42,7 @@ $('app').innerHTML = `<h2>What this shows</h2><p>Today's shape at ${M.scale * 10
 <div class="card scroll"><table><tr><th>Bought part</th><th class="n">Inside the skin</th></tr>${Object.entries(M.fit).map(([k, v]) => `<tr><td>${k}</td><td class="n">${pct(v)}</td></tr>`).join('')}</table>
 <p class="mute">The camera sits in the canopy, which is a separate part, so its share inside the body is lower on purpose.</p></div>
 <div class="card scroll"><table><tr><th>Group</th><th class="n">Mass at ${M.scale * 100}%</th></tr>${Object.entries(row.groups).map(([k, v]) => `<tr><td>${k}</td><td class="n">${v} g</td></tr>`).join('')}<tr><td><b>Total</b></td><td class="n"><b>${row.mass} g</b></td></tr></table></div>
-<p class="mute">Concept only: the bays, wells, sockets and the nozzle are not yet cut or redrawn at this size.</p>`;
+<h2>Balance and hover</h2>${MS ? `<div class="card scroll"><table><tr><th></th><th class="n">60% aircraft</th><th class="n">Target</th></tr>
+<tr><td>Stability margin</td><td class="n">+${MS.margin}%</td><td class="n">+5 to +12%</td></tr><tr><td>Hardest-working hover fan</td><td class="n">${(MS.hover_worst * 100).toFixed(1)}%</td><td class="n">≤ 60%</td></tr>
+<tr><td>Battery position</td><td class="n">x = ${MS.battery_x} mm</td><td class="n">aft limit</td></tr><tr><td>Hover time</td><td class="n">${MS.hover_min} min</td><td class="n">≥ 3 min</td></tr></table></div>` : ''}
+<h2>Skin</h2><div class="card"><p>Body ${M.parts.skin_body.mass_g} g, hatch ${M.parts.skin_hatch.mass_g} g, nose ${M.parts.skin_nose.mass_g} g as a single 0.9 mm wall, before ribs and crash zones. That matches the scale study's estimate for bare skin (about 58 g).</p></div>`;

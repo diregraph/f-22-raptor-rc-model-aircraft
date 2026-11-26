@@ -170,5 +170,15 @@ are drawn at their real size: the 4S 850 mAh pack, a 30 × 30 flight controller 
 the receiver, the nozzle board and the video transmitter all sit fully inside the skin. Span 414 mm, length 605 mm,
 about 684 g.
 
-Not done yet: cutting the bays, wells and sockets at this size, the 50 mm main fan and the nozzle redrawn at 60%,
-and a new balance and hover check.
+**Skin:** hollowed to a 0.9 mm wall with the lift-fan hole and battery hatch cut: body 43.3 g, hatch 3.5 g, nose
+9.4 g (56 g bare, before ribs and crash zones), in line with the scale study's 58 g.
+
+**Balance and hover** (`python3 analysis/mini_score.py`): 684 g, margin +7.8%, hover 3.3 min, stall 11.3 m/s. The
+small aircraft is nose-heavy because the fixed avionics do not shrink, so the video transmitter moves behind the
+battery (full-size x = −120) and the battery sits at its aft limit. Worst hover fan 61.4% (lift and roll pair; the
+nozzle is at 22%): **about 3% more fan thrust is needed**, or 15 g less weight forward of the lift fan.
+
+**Nozzle at 60% (numbers check):** ring gears about 60/66/66 teeth at module 1; joint 1 needs about 124 of the 236°/s
+available; gearmotor torque about 0.29 kg·cm needed against 1.1 kg·cm, so the same N20 gearmotors work.
+
+Not done yet: cutting the bays and sockets in the skin, and the 50 mm main fan and nozzle redrawn as CAD at 60%.
