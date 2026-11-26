@@ -178,6 +178,10 @@ small aircraft is nose-heavy because the fixed avionics do not shrink, so the vi
 battery (full-size x = −120) and the battery sits at its aft limit. Worst hover fan 61.4% (lift and roll pair; the
 nozzle is at 22%): **about 3% more fan thrust is needed**, or 15 g less weight forward of the lift fan.
 
+**Fixed camera (owner's choice, 2026-11-27):** the pan/tilt is dropped. 677 g, margin +5.9%, worst hover fan 60.7%,
+hover 3.4 min. Moving the video transmitter further aft only gains 0.3% before the margin reaches +5%, so the last
+0.7% has to come from about 1% more lift-fan and roll thrust, which only a thrust stand can confirm.
+
 **Nozzle at 60% (numbers check):** ring gears about 60/66/66 teeth at module 1; joint 1 needs about 124 of the 236°/s
 available; gearmotor torque about 0.29 kg·cm needed against 1.1 kg·cm, so the same N20 gearmotors work.
 

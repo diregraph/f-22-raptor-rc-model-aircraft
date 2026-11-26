@@ -12,7 +12,7 @@ row = next(r for r in json.load(open(os.path.join(site, "scale.json")))["rows"] 
 full = SS.mass(1.0, SS.M0); small = row["groups"]
 MOVE = {"fpvVtx": -120.0}         # full-size x: the video transmitter moves behind the battery to trim the nose-heavy small aircraft
 parts = []
-for p in SS.parts:
+for p in [q for q in SS.parts if q["id"] != "fpvPanTilt"]:        # owner 2026-11-27: fixed camera, no pan/tilt
     g = SS.classify(p); k = small[g] / full[g] if full[g] else 1
     m = SS.FIXED[p["id"]] if g == "fixed" else p["mass"] * k
     if g == "servos": m = max(p["mass"] * S ** 2.5, 3 if p["id"].startswith("nz") else 2)

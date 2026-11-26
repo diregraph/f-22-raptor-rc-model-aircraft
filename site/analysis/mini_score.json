@@ -1,20 +1,20 @@
 {
  "scale": 0.6,
- "mass": 684,
+ "mass": 677,
  "battery_x": -43.8,
- "cg": -12.1,
- "margin": 7.8,
- "hover_worst": 0.614,
+ "cg": -15.0,
+ "margin": 5.9,
+ "hover_worst": 0.607,
  "hover": {
-  "lift": 0.614,
-  "nozzle": 0.224,
-  "roll": 0.614
+  "lift": 0.607,
+  "nozzle": 0.252,
+  "roll": 0.607
  },
  "stall": 11.3,
- "hover_min": 3.3,
+ "hover_min": 3.4,
  "fans": {
-  "lift_g": 455,
-  "nozzle_g": 276,
-  "roll_pair_g": 558
+  "lift_g": 451,
+  "nozzle_g": 273,
+  "roll_pair_g": 552
  }
 }
