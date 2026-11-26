@@ -1,0 +1,94 @@
+{
+ "scale": 0.65,
+ "rows": [
+  {
+   "space": "battery bay",
+   "available": [
+    96.2,
+    104.0,
+    22.8
+   ],
+   "part": "4S 850 mAh LiPo, ~100 g",
+   "needs": [
+    60,
+    31,
+    30
+   ],
+   "fits": false
+  },
+  {
+   "space": "nose bay",
+   "available": [
+    45.5,
+    39.0,
+    26.0
+   ],
+   "part": "H743 wing-type flight controller",
+   "needs": [
+    52,
+    28,
+    12
+   ],
+   "fits": false
+  },
+  {
+   "space": "nozzle board bay",
+   "available": [
+    27.3,
+    7.8,
+    18.2
+   ],
+   "part": "RP2040-Zero + 2 x DRV8833 stack",
+   "needs": [
+    24,
+    18,
+    12
+   ],
+   "fits": false
+  },
+  {
+   "space": "main fan bore (diameter)",
+   "available": [
+    56.0
+   ],
+   "part": "50 mm fan, 1404-size motor",
+   "needs": [
+    50
+   ],
+   "fits": true
+  },
+  {
+   "space": "lift fan hole (diameter)",
+   "available": [
+    94.1
+   ],
+   "part": "~90 mm printed fan, 2004-size motor",
+   "needs": [
+    92
+   ],
+   "fits": true
+  },
+  {
+   "space": "roll fan duct (diameter)",
+   "available": [
+    89.0
+   ],
+   "part": "3 in propeller, 1404 motor",
+   "needs": [
+    78
+   ],
+   "fits": true
+  },
+  {
+   "space": "fuselage depth at the fan",
+   "available": [
+    54.6
+   ],
+   "part": "lift fan stack: motor + rotor + shroud",
+   "needs": [
+    42
+   ],
+   "fits": true
+  }
+ ]
+}

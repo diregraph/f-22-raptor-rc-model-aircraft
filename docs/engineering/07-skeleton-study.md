@@ -144,3 +144,20 @@ At 60%: main fan about 48 mm, lift fan about 97 mm, roll propellers about 3 in, 
 owner's 53 cm carbon tube), longerons about 380 mm (the 30 and 32 cm carbon tubes are just short).
 Risks: the three-bearing nozzle and its gearmotors get tight, and the fan model has not been checked at this
 size. A fixed camera instead of pan/tilt saves weight that matters more at this size.
+
+### Fit check at 60% (`python3 analysis/scale_fit.py 0.6`)
+
+Scaling today's layout straight down does not work. Three bays become too small for the parts a 680 g aircraft
+would use:
+
+| Space | At 60% | Part | Fits? |
+|---|---|---|---|
+| Battery bay | 89 × 96 × 21 mm | 4S 850 mAh, 60 × 31 × 30 mm | No: 9 mm too shallow |
+| Nose bay | 42 × 36 × 24 mm | H743 wing board, 52 × 28 mm | No: use a 30 × 30 board |
+| Nozzle board bay | 25 × 7 × 17 mm | RP2040 + 2 drivers | No: one small board elsewhere |
+| Main fan bore | 52 mm | 50 mm fan | Yes |
+| Lift fan hole | 87 mm | printed fan | Yes, if the fan is drawn to the hole |
+| Roll fan duct | 82 mm | 3 in propeller | Yes |
+
+So the smaller aircraft needs a new inside layout, not a scaled copy: a deeper or longer battery bay, a 30 × 30
+flight controller, one 4-in-1 speed controller in place of four, and the nozzle board folded into the main stack.
