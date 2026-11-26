@@ -161,3 +161,14 @@ would use:
 
 So the smaller aircraft needs a new inside layout, not a scaled copy: a deeper or longer battery bay, a 30 × 30
 flight controller, one 4-in-1 speed controller in place of four, and the nozzle board folded into the main stack.
+
+### 60% concept CAD (`python3 cad/mini.py`, page `/mini.html`)
+
+Owner's choice (2026-11-26): deeper belly, keep 4S. `cad/mini.py` takes today's shape from `build.py`, drops the
+belly 15 mm (full size) under the battery bay, which is 9 mm at 60%, and scales everything to 60%. Bought parts
+are drawn at their real size: the 4S 850 mAh pack, a 30 × 30 flight controller with a 4-in-1 speed controller,
+the receiver, the nozzle board and the video transmitter all sit fully inside the skin. Span 414 mm, length 605 mm,
+about 684 g.
+
+Not done yet: cutting the bays, wells and sockets at this size, the 50 mm main fan and the nozzle redrawn at 60%,
+and a new balance and hover check.
